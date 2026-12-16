@@ -62,6 +62,13 @@ a{color:inherit;text-decoration:none}
   --border:#333333;
   --accent:#ffb74d;
 }
+:root[data-theme="dark"]{
+  --bg:#222222;
+  --text:#eeeeee;
+  --surface:#333333;
+  --surface-2:#444444;
+  --accent:#ffb74d;
+}
 
 /* Layout */
 header{
@@ -137,6 +144,7 @@ input.invalid,textarea.invalid{border-color:var(--danger)}
 
 /* Toast */
 .toast{
+.toast{
   position:fixed;bottom:var(--spacing-24);right:var(--spacing-24);
   background:var(--surface);color:var(--text);
   padding:var(--spacing-12) var(--spacing-16);
@@ -168,10 +176,10 @@ h2{font-size:var(--fs-28);margin-bottom:var(--spacing-16);color:var(--accent)}
 </header>
 
 <main>
-  <section id="hero" class="card fade">
+<section id="hero" class="card">
     <h1 style="font-size:var(--fs-40);color:var(--accent);margin-bottom:var(--spacing-12)">Welcome to Moon Beans</h1>
     <p style="font-size:var(--fs-16);color:var(--muted)">Your neighborhood coffee haven offering carefully crafted drinks under the moonlit sky.</p>
-  </section>
+</section>
 
   <section id="menu" class="fade">
     <h2>Our Drinks</h2>
@@ -248,6 +256,14 @@ h2{font-size:var(--fs-28);margin-bottom:var(--spacing-16);color:var(--accent)}
   };
   window.addEventListener('hashchange',()=>setActive(location.hash));
   setActive(location.hash||'#menu');
+
+  // Dark mode toggle
+  const themeBtn = document.getElementById('themeToggle');
+  themeBtn.addEventListener('click',()=>{
+    const html = document.documentElement;
+    const newTheme = html.getAttribute('data-theme')==='light'?'dark':'light';
+    html.setAttribute('data-theme',newTheme);
+  });
 
   // Data
   const drinks = [
@@ -379,4 +395,4 @@ h2{font-size:var(--fs-28);margin-bottom:var(--spacing-16);color:var(--accent)}
 })();
 </script>
 <script>document.querySelectorAll('[data-nxi]').forEach(function(e){var o=e.getAttribute('data-nxo')||'',s=o.match(/size\s*:\s*(\d+)/),c=o.match(/color\s*:\s*['"]([^'"]+)['"]/);if(window.NX&&NX.icon)e.outerHTML=NX.icon(e.getAttribute('data-nxi'),{size:s?+s[1]:20,color:c?c[1]:'currentColor'});});</script></body>
-</html><!-- nexora:mxqi0coi -->
+</html><!-- nexora:mxqi5sfp -->
